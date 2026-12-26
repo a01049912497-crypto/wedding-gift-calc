@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>결혼식 축의금·답례품 정산기 (무료) | 땅끝 청년어부 생존 노트</title>
+  <meta name="description" content="결혼식 끝나고 흰 봉투를 뜯으면서 이름·금액만 누르면 축의금 합계, 신랑측·신부측·관계별 정산, 식권·답례품 수, 식대 차액까지 바로 계산돼요. 카톡 가족방 요약·감사 인사 문구 복사, 엑셀(CSV)·백업(JSON) 저장, 은행 앱 캡처 입금 내역 글자 인식(브라우저 안에서만)까지 무료. 가입 없음, 입력한 내용은 이 기기에만 저장·서버 전송 0건.">
+  <meta name="keywords" content="결혼식 축의금 정산기, 축의금 계산기, 축의금 정산, 답례품 정산, 식대 차액 계산, 결혼식 축의금 장부, 신랑측 신부측 축의금, 축의금 감사 인사 문구, 계좌 입금 내역 정리, 축의금 엑셀">
+  <meta name="author" content="땅끝 청년어부 생존 노트">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#5B89A8">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="google-site-verification" content="kb_CVOMa66ema-GkOToR-Ciz2wQFFdPAmvzMIcVq6nU" />
+  <meta name="naver-site-verification" content="fb4e1505477d609ffa5b69dad438318be124cac1" />
+
+  <!-- Open Graph / 공유 카드 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="땅끝 청년어부 생존 노트">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="결혼식 축의금·답례품 정산기 (무료)">
+  <meta property="og:description" content="봉투 이름·금액만 누르면 합계·측별·관계별·식대 차액까지 자동. 카톡 요약 복사·엑셀 저장·계좌 입금 문자 한 번에 정리.">
+  <meta property="og:url" content="https://a01049912497-crypto.github.io/wedding-gift-calc/">
+  <link rel="canonical" href="https://a01049912497-crypto.github.io/wedding-gift-calc/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="결혼식 축의금·답례품 정산기 (무료)">
+  <meta name="twitter:description" content="결혼식 끝나고 봉투 정산을 폰으로 3초 만에. 식대 차액까지 자동 계산.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B89A8'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E2%9C%89%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "결혼식 축의금·답례품 정산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "모던 웹 브라우저",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "결혼식 축의금과 답례품·식권을 기록하고 측별·관계별 합계와 식대 차액을 계산하는 무료 웹 도구. 카톡 요약 복사, 엑셀(CSV)·백업(JSON) 저장, 계좌 입금 내역 정리를 지원한다.",
+    "creator": { "@type": "Organization", "name": "땅끝 청년어부 생존 노트", "url": "https://blog.naver.com/vinza99" }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://blog.naver.com/vinza99" target="_blank" rel="noopener noreferrer">
+      <span class="brand-badge" aria-hidden="true">🌊</span>
+      <span class="brand-text">
+        <span class="brand-name">땅끝 청년어부 생존 노트</span>
+        <span class="brand-sub">결혼식 축의금·답례품 정산기</span>
+      </span>
+    </a>
+  </header>
+
+  <main class="app" id="app">
+    <section class="hero" aria-label="소개">
+      <p class="hero-kicker">무료 · 가입 없음 · 폰에서 3초 입력</p>
+      <h1>자식 결혼식<br>축의금·답례품 정산기</h1>
+      <p class="hero-desc">봉투 뜯는 자리에서 이름·금액만 톡톡 — 합계·식대 차액까지 자동</p>
+      <p class="hero-trust">이름·금액은 어디에도 전송되지 않고 이 브라우저에만 저장돼요. 서버 수집 0건.</p>
+      <p class="hero-links">
+        <a href="https://blog.naver.com/vinza99" target="_blank" rel="noopener noreferrer">블로그</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://a01049912497-crypto.github.io/benefit-calc-2027/" target="_blank" rel="noopener noreferrer">1탄 정부지원금 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://a01049912497-crypto.github.io/car-tax-calc/" target="_blank" rel="noopener noreferrer">2탄 자동차세 계산기</a>
+      </p>
+    </section>
+
+    <div class="layout">
+      <!-- ============================== 1. 봉투 입력 ============================== -->
+      <article class="card input-card col-input" id="entry-card">
+        <div class="card-head">
+          <h2 class="card-title" id="form-title">봉투 하나 적기</h2>
+          <span class="pill edit-pill" id="edit-pill" hidden>수정 중</span>
+        </div>
+        <p class="card-sub" id="form-sub">이름을 쓰고 금액 버튼을 누르면 끝. 추가한 봉투는 이 기기에 자동 저장돼요.</p>
+
+        <form id="entry-form" novalidate>
+          <div class="field first">
+            <label for="in-name">이름 <span class="req">필수</span></label>
+            <input id="in-name" class="text-input" type="text" maxlength="30" autocomplete="off" placeholder="예: 김영수 (봉투에 적힌 이름)">
+            <p class="hint is-warn" id="name-error" hidden>이름을 적어 주세요.</p>
+          </div>
+
+          <div class="field">
+            <p class="field-label" id="side-label">어느 쪽 하객인가요?</p>
+            <div class="seg" role="group" aria-labelledby="side-label" id="side-seg">
+              <button type="button" class="seg-btn is-active" data-side="groom" aria-pressed="true">신랑측</button>
+              <button type="button" class="seg-btn" data-side="bride" aria-pressed="false">신부측</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <p class="field-label" id="rel-label">관계</p>
+            <div class="chips" role="group" aria-labelledby="rel-label" id="rel-group">
+              <button type="button" class="chip is-active" data-relation="family">친척</button>
+              <button type="button" class="chip" data-relation="work">직장</button>
+              <button type="button" class="chip" data-relation="friend">지인</button>
+              <button type="button" class="chip" data-relation="group">모임</button>
+              <button type="button" class="chip" data-relation="other">기타</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="in-amount">축의금 금액</label>
+              <span class="value-box">
+                <input id="in-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="축의금 금액 직접 입력"><span>원</span>
+              </span>
+            </div>
+            <div class="chips amount-chips" role="group" aria-label="금액 원터치 버튼">
+              <button type="button" class="chip amount-chip" data-amount="50000">5만</button>
+              <button type="button" class="chip amount-chip" data-amount="100000">10만</button>
+              <button type="button" class="chip amount-chip" data-amount="150000">15만</button>
+              <button type="button" class="chip amount-chip" data-amount="200000">20만</button>
+              <button type="button" class="chip amount-chip" data-amount="300000">30만</button>
+              <button type="button" class="chip amount-chip" data-amount="500000">50만</button>
+            </div>
+            <p class="hint is-warn" id="amount-error" hidden>축의금 금액을 넣어 주세요.</p>
+          </div>
+
+          <div class="field two-col">
+            <div>
+              <p class="field-label" id="ticket-label">식권 수</p>
+              <div class="stepper" role="group" aria-labelledby="ticket-label">
+                <button type="button" class="step-btn" id="ticket-minus" aria-label="식권 수 줄이기">−</button>
+                <output class="step-val" id="ticket-val">1</output>
+                <button type="button" class="step-btn" id="ticket-plus" aria-label="식권 수 늘리기">+</button>
+              </div>
+              <p class="hint">안 냈으면 −로 0까지</p>
+            </div>
+            <div>
+              <p class="field-label" id="favor-label">답례품</p>
+              <button type="button" class="toggle-check" id="favor-toggle" role="checkbox" aria-checked="false" aria-labelledby="favor-label">
+                <span class="check-box" aria-hidden="true"></span>
+                <span class="check-text" id="favor-text">안 드렸어요</span>
+              </button>
+              <p class="hint">드렸으면 눌러서 체크</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-memo">메모 <span class="opt">선택</span></label>
+            <input id="in-memo" class="text-input" type="text" maxlength="80" autocomplete="off" placeholder="예: 큰아버지, 동창회, 불참·계좌입금">
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-add">+ 봉투 추가</button>
+            <button type="button" class="btn btn-ghost" id="btn-cancel-edit" hidden>수정 취소</button>
+          </div>
+        </form>
+      </article>
+
+      <!-- ============================== 2. 실시간 정산 요약 ============================== -->
+      <article class="card summary-card col-summary" id="summary-card" aria-live="polite">
+        <p class="result-std">실시간 정산 요약 · 이 기기에만 저장</p>
+        <p class="result-label">총 축의금</p>
+        <p class="result-big" id="sum-total">0원</p>
+        <p class="result-sub" id="sum-sub">아직 기록한 봉투가 없어요</p>
+
+        <dl class="side-grid">
+          <div class="side-box groom">
+            <dt>신랑측</dt>
+            <dd id="sum-groom">0원</dd>
+            <span class="side-meta" id="sum-groom-meta">0건 · 식권 0장</span>
+          </div>
+          <div class="side-box bride">
+            <dt>신부측</dt>
+            <dd id="sum-bride">0원</dd>
+            <span class="side-meta" id="sum-bride-meta">0건 · 식권 0장</span>
+          </div>
+        </dl>
+        <p class="avg-line">봉투 1건당 평균 <strong id="sum-avg">0원</strong> · 총 식권 <strong id="sum-tickets">0장</strong> · 답례품 <strong id="sum-favors">0개</strong></p>
+
+        <details class="more-details" id="cost-details">
+          <summary>관계별 합계 · 식대·답례품 차액 계산 <span class="fold-sub">선택</span></summary>
+          <div class="more-body">
+            <table class="rel-table">
+              <thead><tr><th scope="col">관계</th><th scope="col">인원</th><th scope="col">합계</th><th scope="col">평균</th></tr></thead>
+              <tbody id="sum-relations">
+                <tr class="is-zero"><th scope="row">친척</th><td>0명</td><td>0원</td><td>0원</td></tr>
+              </tbody>
+            </table>
+
+            <div class="cost-block">
+              <p class="block-title">결혼식 비용 넣어 보기 <span class="opt">선택</span></p>
+              <div class="cost-field">
+                <label for="in-meal">1인당 식대</label>
+                <span class="value-box">
+                  <input id="in-meal" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="1인당 식대 직접 입력"><span>원</span>
+                </span>
+              </div>
+              <div class="chips chips-tight" role="group" aria-label="1인당 식대 원터치">
+                <button type="button" class="chip" data-meal="50000">5만</button>
+                <button type="button" class="chip" data-meal="70000">7만</button>
+                <button type="button" class="chip" data-meal="80000">8만</button>
+                <button type="button" class="chip" data-meal="100000">10만</button>
+                <button type="button" class="chip" data-meal="150000">15만</button>
+              </div>
+
+              <div class="cost-field">
+                <label for="in-favor">답례품 단가</label>
+                <span class="value-box">
+                  <input id="in-favor" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="답례품 단가 직접 입력"><span>원</span>
+                </span>
+              </div>
+              <div class="chips chips-tight" role="group" aria-label="답례품 단가 원터치">
+                <button type="button" class="chip" data-favor-price="10000">1만</button>
+                <button type="button" class="chip" data-favor-price="15000">1.5만</button>
+                <button type="button" class="chip" data-favor-price="20000">2만</button>
+              </div>
+
+              <dl class="breakdown">
+                <div class="bd-row">
+                  <dt><span class="bd-title">총 식대</span><span class="muted" id="meal-detail">1인당 0원 × 식권 0장</span></dt>
+                  <dd id="sum-meal">0원</dd>
+                </div>
+                <div class="bd-row">
+                  <dt><span class="bd-title">총 답례품비</span><span class="muted" id="favor-detail">개당 0원 × 0개</span></dt>
+                  <dd id="sum-favor-cost">0원</dd>
+                </div>
+                <div class="bd-row total">
+                  <dt><span class="bd-title">순수 차액</span><span class="muted">축의금 − 식대 − 답례품비</span></dt>
+                  <dd class="net" id="sum-net">0원</dd>
+                </div>
+              </dl>
+              <p class="verdict" id="net-verdict">봉투를 추가하면 식대·답례품 차액까지 바로 계산돼요.</p>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- ============================== 3. 받은 봉투 목록 ============================== -->
+      <article class="card list-card col-list" id="list-card">
+        <div class="card-head">
+          <h2 class="card-title">받은 봉투 <span class="count-pill" id="list-count">0건</span></h2>
+          <span class="muted list-note" id="list-filter-note" hidden></span>
+        </div>
+
+        <div class="empty" id="empty-state">
+          <p class="empty-emoji" aria-hidden="true">✉️</p>
+          <p class="empty-title">아직 기록한 봉투가 없어요</p>
+          <p class="empty-desc">위에서 첫 봉투를 적거나, 샘플 3건으로 1초 만에 둘러보세요.</p>
+          <button type="button" class="btn btn-soft" id="btn-sample-empty">샘플 데이터 3건 채워 보기</button>
+        </div>
+
+        <div id="list-body" hidden>
+          <div class="filters">
+            <div class="seg seg-filter" role="group" aria-label="소속 필터">
+              <button type="button" class="seg-btn is-active" data-filter-side="all" aria-pressed="true">전체</button>
+              <button type="button" class="seg-btn" data-filter-side="groom" aria-pressed="false">신랑측</button>
+              <button type="button" class="seg-btn" data-filter-side="bride" aria-pressed="false">신부측</button>
+            </div>
+            <div class="filter-row">
+              <select id="filter-relation" class="select" aria-label="관계 필터">
+                <option value="all">관계: 전체</option>
+                <option value="family">친척</option>
+                <option value="work">직장</option>
+                <option value="friend">지인</option>
+                <option value="group">모임</option>
+                <option value="other">기타</option>
+              </select>
+              <input id="filter-query" class="text-input search" type="search" placeholder="이름·메모 검색" aria-label="이름·메모 검색" autocomplete="off">
+            </div>
+          </div>
+          <ul class="entry-list" id="entry-list"></ul>
+          <p class="empty-filter" id="empty-filter" hidden>조건에 맞는 기록이 없어요. 필터를 바꿔 보세요.</p>
+        </div>
+
+        <div class="list-foot">
+          <button type="button" class="btn btn-ghost btn-small" id="btn-sample">샘플 데이터 3건 채워 보기</button>
+          <button type="button" class="btn btn-ghost btn-small danger" id="btn-reset">초기화</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============================== 4. 부가 기능 (접기) ============================== -->
+    <details class="card fold-card" id="bank-fold">
+      <summary class="fold-head">
+        <span class="fold-title">📲 계좌 입금 한 번에 넣기</span>
+        <span class="fold-sub">은행 앱 캡처 OCR · 입금 문자 붙여넣기</span>
+        <span class="fold-arrow" aria-hidden="true"></span>
+      </summary>
+      <div class="fold-body">
+        <p class="card-sub">은행 앱 캡처나 입금 문자를 붙여넣으면 이름·금액을 읽어서 확인 후 한 번에 넣어요. 사진과 글자는 이 기기 밖으로 나가지 않아요.</p>
+
+        <div class="bank-tabs" role="tablist" aria-label="입금 내역 넣는 방법">
+          <button type="button" class="bank-tab is-active" role="tab" id="btab-image" aria-controls="bank-panel-image" aria-selected="true" data-bank-tab="image">🖼️ 은행 앱 캡처</button>
+          <button type="button" class="bank-tab" role="tab" id="btab-text" aria-controls="bank-panel-text" aria-selected="false" data-bank-tab="text">📋 문자 붙여넣기</button>
+        </div>
+
+        <div class="bank-panel is-active" id="bank-panel-image" role="tabpanel" aria-labelledby="btab-image">
+          <input type="file" id="ocr-input" accept="image/*" multiple hidden>
+          <button type="button" class="drop-zone" id="ocr-pick">
+            <span class="drop-icon" aria-hidden="true">📷</span>
+            <span class="drop-main">은행 앱 캡처 고르기</span>
+            <span class="drop-sub">여러 장 한 번에 · 휴대폰에선 사진 찍어도 돼요</span>
+          </button>
+          <ul class="file-list" id="ocr-file-list" hidden></ul>
+          <div class="ocr-actions">
+            <button type="button" class="btn btn-primary btn-mid" id="ocr-run" disabled>글자 읽어 들이기</button>
+            <button type="button" class="btn btn-ghost btn-mid" id="ocr-cancel" hidden>그만두기</button>
+          </div>
+          <div class="ocr-progress" id="ocr-progress" hidden>
+            <div class="ocr-bar" role="progressbar" aria-label="글자 인식 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="ocr-bar-fill"></span></div>
+            <p class="ocr-status" id="ocr-status">준비 중</p>
+          </div>
+          <div class="bank-error" id="ocr-error" hidden>
+            <p id="ocr-error-text"></p>
+            <button type="button" class="btn btn-ghost btn-small" id="ocr-go-text">문자·내역 붙여넣기 탭으로 가기</button>
+          </div>
+          <p class="privacy-note">🔒 사진은 내 기기 밖으로 절대 나가지 않아요. 글자 인식도 브라우저 안에서만 해요. 처음 한 번만 인식 엔진(한국어·영어 글자 데이터)을 외부 CDN에서 내려받고, 사진은 전송하지 않아요.</p>
+        </div>
+
+        <div class="bank-panel" id="bank-panel-text" role="tabpanel" aria-labelledby="btab-text" hidden>
+          <label class="field-label" for="paste-text">입금 문자·알림톡·앱 내역을 그대로 붙여넣으세요</label>
+          <textarea id="paste-text" class="textarea" rows="5" placeholder="예)&#10;[카카오뱅크] 홍길동 100,000원 입금 12/26 14:32&#10;김민수님이 50,000원을 보냈어요"></textarea>
+          <div class="paste-actions">
+            <button type="button" class="btn btn-primary btn-mid" id="paste-run">입금 내역 읽기</button>
+            <button type="button" class="btn btn-ghost btn-mid" id="paste-example">예시 넣어 보기</button>
+          </div>
+          <p class="hint is-warn" id="paste-error" hidden></p>
+          <p class="privacy-note">📋 붙여넣은 글자는 이 브라우저 안에서만 읽어요. 서버로 보내지 않아요.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="card fold-card" id="share-fold">
+      <summary class="fold-head">
+        <span class="fold-title">💾 카톡 요약 복사 · 엑셀·백업 저장</span>
+        <span class="fold-sub">CSV · JSON · 가족 인수인계</span>
+        <span class="fold-arrow" aria-hidden="true"></span>
+      </summary>
+      <div class="fold-body">
+        <section class="share-block">
+          <h3 class="block-title">카톡 가족방 요약</h3>
+          <label class="check-line" for="opt-details">
+            <input type="checkbox" id="opt-details">
+            <span>요약에 이름별 내역도 넣기 (기본은 합계만)</span>
+          </label>
+          <button type="button" class="btn btn-primary" id="btn-copy-summary">📋 카톡 가족방 요약 복사</button>
+        </section>
+
+        <section class="share-block">
+          <h3 class="block-title">엑셀 · 백업 파일</h3>
+          <div class="share-actions-2">
+            <button type="button" class="btn btn-ghost" id="btn-download-csv">⬇️ 엑셀(CSV) 저장</button>
+            <button type="button" class="btn btn-ghost" id="btn-backup-save">🗂️ 백업 저장(.json)</button>
+          </div>
+          <input type="file" id="backup-file" accept=".json,application/json" hidden>
+          <button type="button" class="btn btn-ghost" id="btn-backup-load">📥 백업 불러오기(.json)</button>
+          <p class="hint backup-msg" id="backup-msg" role="status" hidden></p>
+          <p class="hint">CSV는 한글 엑셀에서 안 깨지게 UTF-8(BOM)로 저장해요. JSON 백업은 폰을 바꾸거나 가족에게 인수인계할 때 그대로 옮길 수 있어요.</p>
+        </section>
+      </div>
+    </details>
+
+    <details class="card fold-card" id="tips-fold">
+      <summary class="fold-head">
+        <span class="fold-title">🧾 답례품 준비 체크포인트</span>
+        <span class="fold-sub">광고·제휴 자리 안내</span>
+        <span class="fold-arrow" aria-hidden="true"></span>
+      </summary>
+      <div class="fold-body">
+        <ul class="checkpoints">
+          <li><strong>개수</strong> — 답례품은 실제 참석 인원보다 5~10% 여유 있게 준비해요. 이 정산기의 ‘답례품’ 체크 수가 기준이 돼요.</li>
+          <li><strong>단가</strong> — 식대와 답례품 단가를 넣으면 위 ‘순수 차액’이 바로 계산돼요.</li>
+          <li><strong>받는 분</strong> — 답례품은 보통 식권을 낸 하객에게 건네요. 안 오신 분 축의만 받은 경우는 체크를 비워 두세요.</li>
+          <li><strong>보관</strong> — 봉투 명단은 정리될 때까지 CSV·JSON으로 백업해 두면 안전해요.</li>
+        </ul>
+        <div class="ad-soon" id="ad-slot">
+          <p class="ad-soon-tag">광고·제휴 자리 (준비 중)</p>
+          <p class="ad-soon-desc">이 자리에는 나중에 답례품 추천(쿠팡파트너스)과 애드센스 광고가 들어갈 예정이에요. 지금은 대가를 받고 소개하는 상품이 없어 비워 두었어요.</p>
+        </div>
+        <!-- 애드센스 승인 후 주석을 풀고 data-ad-client·data-ad-slot을 채우세요.
+        <div class="ad-slot" aria-label="광고">
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+        -->
+      </div>
+    </details>
+
+    <!-- ============================== 5. 교차 링크 ============================== -->
+    <section class="card cross-card" aria-label="만든 사람의 다른 무료 도구">
+      <h2 class="card-title">땅끝 청년어부 생존 노트 무료 도구</h2>
+      <div class="cross-links">
+        <a class="cross-link" href="https://blog.naver.com/vinza99" target="_blank" rel="noopener noreferrer">
+          <span class="cross-badge" aria-hidden="true">📓</span>
+          <span class="cross-body"><strong>땅끝 청년어부 생존 노트</strong><small>전남 해남에서 전복을 키우는 청년 어부의 블로그</small></span>
+          <span class="cross-go" aria-hidden="true">→</span>
+        </a>
+        <a class="cross-link" href="https://a01049912497-crypto.github.io/benefit-calc-2027/" target="_blank" rel="noopener noreferrer">
+          <span class="cross-badge" aria-hidden="true">🧮</span>
+          <span class="cross-body"><strong>1탄 · 2027 정부지원금 계산기</strong><small>실업급여·육아휴직·청년미래적금을 3초 만에</small></span>
+          <span class="cross-go" aria-hidden="true">→</span>
+        </a>
+        <a class="cross-link" href="https://a01049912497-crypto.github.io/car-tax-calc/" target="_blank" rel="noopener noreferrer">
+          <span class="cross-badge" aria-hidden="true">🚗</span>
+          <span class="cross-body"><strong>2탄 · 자동차세·취등록세 감가 계산기</strong><small>차령 경감·연납 할인 자동차세와 취득세를 3초 만에</small></span>
+          <span class="cross-go" aria-hidden="true">→</span>
+        </a>
+        <a class="cross-link" href="https://a01049912497-crypto.github.io/" target="_blank" rel="noopener noreferrer">
+          <span class="cross-badge" aria-hidden="true">🧰</span>
+          <span class="cross-body"><strong>무료 계산기 모음</strong><small>1·2·3탄 계산기를 한곳에 모은 허브 페이지</small></span>
+          <span class="cross-go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="disclaimer">축의금·답례품 정산을 돕는 참고용 도구예요. 입력한 내용은 이 기기의 브라우저 저장소(localStorage)에만 남고 서버로 보내지 않아요. 기기를 바꾸거나 기록을 지우면 사라지니 필요하면 CSV·JSON으로 백업해 두세요.</p>
+    <nav class="official-links" aria-label="관련 링크">
+      <a href="https://blog.naver.com/vinza99" target="_blank" rel="noopener noreferrer">땅끝 청년어부 생존 노트</a>
+      <a href="https://a01049912497-crypto.github.io/" target="_blank" rel="noopener noreferrer">무료 계산기 모음</a>
+      <a href="https://a01049912497-crypto.github.io/benefit-calc-2027/" target="_blank" rel="noopener noreferrer">1탄 정부지원금 계산기</a>
+      <a href="https://a01049912497-crypto.github.io/car-tax-calc/" target="_blank" rel="noopener noreferrer">2탄 자동차세 계산기</a>
+    </nav>
+    <p class="footer-meta">기준일 2026. 12. 26 · 무료 정적 도구 · <a href="https://blog.naver.com/vinza99" target="_blank" rel="noopener noreferrer">블로그</a></p>
+  </footer>
+
+  <div class="mini-bar" id="minibar">
+    <div class="mini-info">
+      <span class="mini-label" id="minibar-label">총 축의금</span>
+      <strong class="mini-total" id="minibar-total">0원</strong>
+    </div>
+    <button type="button" class="mini-go" id="minibar-go">요약 보기</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button type="button" class="toast-action" id="toast-action" hidden>되돌리기</button>
+  </div>
+
+  <!-- ============================== 검수 모달 (입금 내역 확인) ============================== -->
+  <div class="modal-backdrop" id="review-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="review-title">
+      <div class="modal-head">
+        <div class="modal-head-text">
+          <h2 id="review-title">입금 내역 확인하고 한 번에 추가</h2>
+          <p class="modal-sub" id="review-sub"></p>
+        </div>
+        <button type="button" class="modal-close" id="review-close" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="modal-bulk">
+        <div class="bulk-row">
+          <span class="bulk-label">소속 일괄</span>
+          <div class="seg seg-mini" role="group" aria-label="소속 일괄 선택">
+            <button type="button" class="seg-btn is-active" data-bulk-side="groom" aria-pressed="true">신랑측</button>
+            <button type="button" class="seg-btn" data-bulk-side="bride" aria-pressed="false">신부측</button>
+          </div>
+        </div>
+        <div class="bulk-row">
+          <label class="bulk-label" for="bulk-relation">관계 일괄</label>
+          <select id="bulk-relation" class="select select-mini">
+            <option value="family">친척</option>
+            <option value="work">직장</option>
+            <option value="friend">지인</option>
+            <option value="group">모임</option>
+            <option value="other">기타</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div id="review-rows"></div>
+      </div>
+
+      <div class="modal-foot">
+        <p class="modal-note">사진·문자는 이 기기 밖으로 나가지 않았어요. 이름·금액·중복을 꼭 확인한 뒤 추가하세요. 입금 내역은 식권 1장·답례품 없음으로 들어가고, 메모에 ‘계좌입금’을 붙여 둬요.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="review-cancel">취소</button>
+          <button type="button" class="btn btn-primary" id="review-add" disabled>선택한 0건 추가</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== 백업 불러오기 모달 ============================== -->
+  <div class="modal-backdrop" id="backup-modal" hidden>
+    <div class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+      <div class="modal-head">
+        <div class="modal-head-text">
+          <h2 id="backup-title">백업 불러오기</h2>
+          <p class="modal-sub" id="backup-sub"></p>
+        </div>
+        <button type="button" class="modal-close" id="backup-close" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body backup-choices">
+        <button type="button" class="choice" id="backup-merge">
+          <span class="choice-body">
+            <strong>기존 내역 유지하고 합치기 (중복 제외)</strong>
+            <small id="backup-merge-desc">이미 있는 내역과 같은 이름·금액은 빼고 새 내역만 더해요</small>
+          </span>
+          <span class="choice-radio" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="choice" id="backup-overwrite">
+          <span class="choice-body">
+            <strong>덮어쓰기</strong>
+            <small id="backup-overwrite-desc">지금 기록을 모두 지우고 백업 내용으로 바꿔요</small>
+          </span>
+          <span class="choice-radio" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="modal-foot">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="backup-cancel">취소</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="noscript">이 정산기는 자바스크립트가 켜져 있어야 동작합니다. 브라우저 설정에서 자바스크립트를 허용해 주세요.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>

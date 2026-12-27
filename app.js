@@ -2547,6 +2547,23 @@
     renderAll();
   }
 
+  /* 쿠팡 파트너스 링크 클릭 추적 — Google 태그(GA4)로 partner_click 이벤트 전송 (이벤트 위임 1블록) */
+  function bindPartnerTracking() {
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('a[href*="link.coupang.com"]') : null;
+      if (!el) return;
+      if (typeof gtag === 'function') {
+        gtag('event', 'partner_click', {
+          link_url: el.href,
+          link_text: el.textContent.trim().slice(0, 60),
+          page_path: location.pathname
+        });
+      }
+    });
+  }
+
+  bindPartnerTracking();
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

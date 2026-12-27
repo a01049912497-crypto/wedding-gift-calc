@@ -149,7 +149,7 @@ python3 tests/run_tests.py
 
 ## 개인정보·보안 메모
 
-- 평상시(입력·요약·목록·CSV·백업·요약 복사·감사문)에는 입력값을 보내는 **네트워크 요청이 0건**이다. 외부 폰트·분석 스크립트 없음. 외부 스크립트는 쿠팡 파트너스 다이나믹 배너(`https://ads-partners.coupang.com/g.js`) 하나뿐이다.
+- 평상시(입력·요약·목록·CSV·백업·요약 복사·감사문)에는 입력값을 보내는 **네트워크 요청이 0건**이다. 외부 폰트·분석 스크립트 없음. 외부 스크립트는 쿠팡 파트너스 다이나믹 배너(`https://ads-partners.coupang.com/g.js`)와 Google 태그(GA4 `G-Y04ZNLBHTT`, `https://www.googletagmanager.com/gtag/js?id=G-Y04ZNLBHTT`) 두 개다(쿠팡 링크 클릭 시 GA4 `partner_click` 이벤트만 전송 — 입력값·명단은 보내지 않음).
 - OCR을 눌렀을 때만 tesseract.js 엔진·언어 데이터를 CDN에서 내려받는다. **선택한 이미지·붙여넣은 글자는 어느 서버로도 보내지 않는다**(tesseract worker가 브라우저 안에서 파일을 직접 읽는다).
 - 모든 사용자 입력(이름·메모)은 `textContent`로만 그려 XSS를 막고, CSV에서는 수식 주입을 막는다.
 - 링크는 모두 `target="_blank" rel="noopener noreferrer"`. 쿠팡 파트너스 추천 링크 2개만 `rel="sponsored noopener"`(Akamai Referer 차단 완화용)이고, 페이지 상단에 대가성 고지(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 노출한다. 접힌 체크포인트 안의 광고 자리 안내 블록은 애드센스 자리 안내만 하고 외부 링크 0개(애드센스 코드는 `index.html` 주석 블록에 준비).

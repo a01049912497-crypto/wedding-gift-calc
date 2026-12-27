@@ -1834,3 +1834,88 @@ a.cross-link:hover { border-color: #BDD2E1; background: #F3F8FC; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- 쿠팡 파트너스 대가성 고지 (상단 고정 노출) ---------- */
+.partner-disclosure {
+  max-width: 920px;
+  margin: 10px auto 0;
+  padding: 0 16px;
+}
+
+.partner-disclosure p {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #EBD9A8;
+  border-radius: 12px;
+  background: #FFF9EA;
+  color: #5C4818;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.partner-disclosure-tag {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #6B5320;
+  color: #FFF9EA;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+
+@media (min-width: 960px) {
+  .partner-disclosure { padding: 0 20px; }
+}
+
+/* ---------- 쿠팡 파트너스 추천 카드 (결과 아래 문장형) ---------- */
+.partner-card {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #DFE8F0;
+  border-radius: 14px;
+  background: #F7FAFD;
+}
+
+.partner-card-tag {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--faint);
+}
+
+.partner-card-text {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+
+.partner-card-links {
+  display: grid;
+  gap: 8px;
+}
+
+.partner-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #C9DCEA;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--steel-dark);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.partner-card-link:hover { border-color: var(--steel); background: #EFF6FB; }

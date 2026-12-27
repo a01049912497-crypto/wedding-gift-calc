@@ -152,7 +152,8 @@ python3 tests/run_tests.py
 - 평상시(입력·요약·목록·CSV·백업·요약 복사·감사문)에는 **네트워크 요청이 0건**이다. 외부 폰트·분석·광고 스크립트 없음.
 - OCR을 눌렀을 때만 tesseract.js 엔진·언어 데이터를 CDN에서 내려받는다. **선택한 이미지·붙여넣은 글자는 어느 서버로도 보내지 않는다**(tesseract worker가 브라우저 안에서 파일을 직접 읽는다).
 - 모든 사용자 입력(이름·메모)은 `textContent`로만 그려 XSS를 막고, CSV에서는 수식 주입을 막는다.
-- 링크는 모두 `target="_blank" rel="noopener noreferrer"`. 광고·제휴 슬롯은 안내 블록만 있고 외부 링크 0개(애드센스 코드는 `index.html` 주석 블록에 준비).
+- 링크는 모두 `target="_blank" rel="noopener noreferrer"`. 쿠팡 파트너스 추천 링크 2개만 `rel="sponsored noopener noreferrer"`이고, 페이지 상단에 대가성 고지(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 노출한다. 접힌 체크포인트 안의 광고·제휴 안내 블록은 그대로 안내만 하고 외부 링크 0개(애드센스 코드는 `index.html` 주석 블록에 준비).
+- 쿠팡 파트너스 추천 카드(`.partner-card`, 요약 카드 아래): 「축의금 정산 후 답례품을 준비 중이라면」 아래 2개 버튼 — 「제주 메리골드 꿀꽃차 답례품 살펴보기」(https://link.coupang.com/a/jOMkjDwnMy), 「송월타월 호텔수건 답례품 살펴보기」(https://link.coupang.com/a/jOMo0zGUtE).
 
 ## 배포 메모 (완료)
 

@@ -19,7 +19,7 @@ web-tools/wedding-gift-calc/
 ├── app.js                           ← 순수 함수(정산·파싱·CSV·백업·감사문) + UI 바인딩 + 로컬 OCR(tesseract.js CDN)
 ├── tests/
 │   ├── unit.test.js                 ← node 단위 테스트 56개 (의존성 없음)
-│   ├── run_tests.py                 ← node 단위 테스트 + Playwright UI/OCR 검증 39개 = 합계 95개
+│   ├── run_tests.py                 ← node 단위 테스트 + Playwright UI/OCR 검증 = 합계 101개
 │   ├── fixtures/ocr-bank-sample.png ← OCR 테스트용 합성 카카오뱅크 입금 내역 캡처(760×860)
 │   └── last-run.txt                 ← 마지막 실행 결과 전체 로그
 ├── screenshots/                     ← 모바일 390px 6장 + 데스크톱 1280px 2장 검수 스크린샷
@@ -35,13 +35,13 @@ python3 -m http.server 8080            # http://127.0.0.1:8080/index.html
 # node 단위 테스트만
 node tests/unit.test.js
 
-# 전체 검증 (node 단위 테스트 56 + Playwright UI/OCR 39 = 95개, 스크린샷 재생성)
+# 전체 검증 (node 단위 테스트 56 + Playwright UI/OCR 검증 = 합계 101개, 스크린샷 재생성)
 LD_LIBRARY_PATH=/workspace/.pw_deps/usr/lib/x86_64-linux-gnu \
 PLAYWRIGHT_BROWSERS_PATH=/workspace/.pw_browsers \
 python3 tests/run_tests.py
 ```
 
-최근 실행 결과: **95개 통과 / 0개 실패** (node 56 + Playwright 39), 콘솔 오류 0건, 페이지 오류 0건,
+최근 실행 결과: **101개 통과 / 0개 실패** (node 단위 테스트 56개 전원 통과 + Playwright UI/OCR 검증), 콘솔 오류 0건, 페이지 오류 0건,
 모바일 390px 가로 넘침 0건, 실제 CDN OCR로 합성 캡처의 입금 3건을 인식(출금 줄 제외) → 검수 모달 → 3건 일괄 추가까지 통과.
 
 > `node`가 PATH에 없으면 `run_tests.py`가 `/workspace/.local/lib/python3.12/site-packages/nodejs/bin/node`를 찾아 쓴다.
@@ -153,7 +153,7 @@ python3 tests/run_tests.py
 - OCR을 눌렀을 때만 tesseract.js 엔진·언어 데이터를 CDN에서 내려받는다. **선택한 이미지·붙여넣은 글자는 어느 서버로도 보내지 않는다**(tesseract worker가 브라우저 안에서 파일을 직접 읽는다).
 - 모든 사용자 입력(이름·메모)은 `textContent`로만 그려 XSS를 막고, CSV에서는 수식 주입을 막는다.
 - 링크는 모두 `target="_blank" rel="noopener noreferrer"`. 쿠팡 파트너스 추천 링크 2개만 `rel="sponsored noopener"`(Akamai Referer 차단 완화용)이고, 페이지 상단에 대가성 고지(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 노출한다. 접힌 체크포인트 안의 광고 자리 안내 블록은 애드센스 자리 안내만 하고 외부 링크 0개(애드센스 코드는 `index.html` 주석 블록에 준비).
-- 쿠팡 파트너스 추천 카드(`.partner-card`, 요약 카드 아래): 「축의금 정산 후 답례품을 준비 중이라면」 아래 2개 버튼 — 「제주 메리골드 꿀꽃차 답례품 살펴보기」(https://link.coupang.com/a/jOMkjDwnMy), 「송월타월 호텔수건 답례품 살펴보기」(https://link.coupang.com/a/jOMo0zGUtE). 그 아래 `.partner-banner`에 쿠팡 파트너스 다이나믹 배너(고객 관심 기반 추천, `id=1072991`, `trackingCode=AF3423654`, 320×140 carousel, `PartnersCoupang.G`)를 가운데 정렬로 붙였다(모바일 좁은 폭에서는 `max-width: 100%`로 줄어들고 가로 넘침 0).
+- 쿠팡 파트너스 추천 카드(`.partner-card`, 요약 카드 아래): 「축의금 정산 후 답례품을 준비 중이라면」 아래 2개 버튼 — 「제주 메리골드 꿀꽃차 답례품 살펴보기」(https://link.coupang.com/a/jOMkjDwnMy), 「송월타월 호텔수건 답례품 살펴보기」(https://link.coupang.com/a/jOMo0zGUtE). 그 아래 `.partner-banner`에 쿠팡 파트너스 다이나믹 배너(고객 관심 기반 추천, `id=1072991`, `trackingCode=AF3423654`, 320×140 carousel, `PartnersCoupang.G`)를 가운데 정렬로 붙였다(모바일 좁은 폭에서는 `max-width: 100%`로 줄어들고 가로 넘침 0). 2027-01-01 점검에서 이 배너가 이미 정산 요약 카드(`#summary-card`) 안·`#guide` 위에 있음을 확인했고, 배너 바로 아래 `.partner-banner-note`로 공정위 대가성 고지 문구를 새로 붙였다(최상단 `.partner-disclosure` 바도 그대로).
 
 ## 배포 메모 (완료)
 

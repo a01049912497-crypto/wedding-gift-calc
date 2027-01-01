@@ -1947,6 +1947,17 @@ a.cross-link:hover { border-color: #BDD2E1; background: #F3F8FC; }
   border: 0;
 }
 
+/* 공정위 대가성 고지 — 다이나믹 배너 바로 아래에 항상 붙는 문구 */
+.partner-banner-note {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted, #66798A);
+}
+
 /* ---------- 축의금 기준·비교표·FAQ·출처 (SEO 본문 · 초보용 가독성) ---------- */
 .guide-card { margin-top: 14px; }
 
